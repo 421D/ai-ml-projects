@@ -2,6 +2,8 @@
 
 Classifies aerial landscape images into **15 categories** (airport, beach, city, forest and so on) by fine-tuning two ImageNet-pretrained CNNs, ResNet-18 and EfficientNet-B0, and comparing them under 5-fold cross-validation.
 
+**My role:** solo project.
+
 ## Results
 
 5-fold cross-validation:
