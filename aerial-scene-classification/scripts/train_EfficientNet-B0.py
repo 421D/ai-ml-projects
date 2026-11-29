@@ -17,22 +17,13 @@ num_epochs = 10
 learning_rate = 1e-4
 k_folds = 5
 
-# Data Enhancement and Preprocessing
-train_transform = transforms.Compose([
-    transforms.Resize((224, 224)),
-    transforms.RandomHorizontalFlip(),
-    transforms.RandomRotation(15),
-    transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2),
-    transforms.RandomResizedCrop(224, scale=(0.8, 1.0)),
-    transforms.ToTensor()
-])
-
-val_transform = transforms.Compose([
+# Preprocessing (same for training and validation)
+transform = transforms.Compose([
     transforms.Resize((224, 224)),
     transforms.ToTensor()
 ])
 
-full_dataset = datasets.ImageFolder(root=data_dir, transform=train_transform)
+full_dataset = datasets.ImageFolder(root=data_dir, transform=transform)
 num_classes = len(full_dataset.classes)
 kfold = KFold(n_splits=k_folds, shuffle=True, random_state=42)
 fold_results = []
@@ -41,11 +32,9 @@ fold_results = []
 for fold, (train_idx, val_idx) in enumerate(kfold.split(full_dataset)):
     print(f"\n================ Fold {fold + 1}/{k_folds} ================")
 
-    full_dataset.transform = train_transform
     train_subset = Subset(full_dataset, train_idx)
     train_loader = DataLoader(train_subset, batch_size=batch_size, shuffle=True)
 
-    full_dataset.transform = val_transform
     val_subset = Subset(full_dataset, val_idx)
     val_loader = DataLoader(val_subset, batch_size=batch_size)
 
